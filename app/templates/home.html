@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - GREENWAY</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Fuente general */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fafafa;
+        }
+
+        :root {
+            --greenway-primary: #A6D204;
+            --greenway-accent: #6B8BFF;
+            --greenway-bg-light: #FFFCE8;
+        }
+
+        /* NAVBAR */
+        .navbar-greenway {
+            background-color: var(--greenway-primary) !important;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            padding: 10px 40px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1030;
+            transition: transform 0.3s ease-in-out;
+        }
+        .navbar-greenway .navbar-brand, .navbar-greenway .nav-link {
+            color: white !important;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .navbar-greenway .nav-link:hover {
+            color: #222 !important;
+        }
+        .navbar-greenway .btn-light {
+            background-color: white !important;
+            color: var(--greenway-primary) !important;
+            font-weight: 700;
+            border: none;
+            transition: all 0.3s;
+        }
+        .navbar-greenway .btn-light:hover {
+            background-color: #f8f8f8 !important;
+            transform: scale(1.05);
+        }
+        .navbar-hidden {
+            transform: translateY(-100%);
+        }
+
+        /* --- SECCIÓN HERO ACTUALIZADA --- */
+        .hero-section {
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #333; /* Fondo de respaldo mientras carga la primera imagen */
+        }
+
+        /* Slider de fondo para el crossfade */
+        #hero-background-slider {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0; /* Detrás del contenido */
+        }
+        .hero-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0; /* Oculto por defecto */
+            transition: opacity 1.5s ease-in-out; /* La magia del desvanecimiento */
+        }
+        .hero-slide.active {
+            opacity: 1; /* Visible cuando está activo */
+        }
+        /* --- FIN DE LA ACTUALIZACIÓN --- */
+
+        .hero-content {
+            position: relative;
+            z-index: 2; /* Asegura que el texto esté siempre visible */
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+        .hero-sub {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        /* WELCOME BANNER & CARDS (sin cambios) */
+        .welcome-banner {
+            background-color: var(--greenway-bg-light);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 40px 0;
+            border-left: 6px solid var(--greenway-accent);
+            animation: slideIn 0.9s ease-out;
+        }
+        .welcome-banner h1 {
+            color: var(--greenway-primary);
+            font-weight: 800;
+        }
+        .offers-section {
+            padding: 40px 0 70px;
+        }
+        .offers-section h2 {
+            font-weight: 800;
+            color: #222;
+            margin-bottom: 50px;
+        }
+        .card {
+            border: none;
+            border-top: 6px solid var(--greenway-primary);
+            border-radius: 15px;
+            transition: all 0.35s ease-in-out;
+            transform: translateY(0);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        }
+        .card-title {
+            color: var(--greenway-primary);
+            font-weight: 700;
+        }
+
+        /* ANIMATIONS (sin cambios) */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-greenway">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div style="width: 100px;"></div> 
+            <div class="d-flex mx-auto align-items-center"> 
+                <a class="navbar-brand me-4" href="{{ url_for('home') }}">GREENWAY</a>
+                <div class="collapse navbar-collapse show" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link active" href="{{ url_for('home') }}">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Alojamiento</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Eventos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Experiencias completas</a></li>
+                    </ul>
+                </div>
+            </div>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-light" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div id="hero-background-slider">
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+        </div>
+
+        <div class="hero-content">
+            {% if session['user_email'] %}
+                <p>¡Hola, {{ session['user_email'].split('@')[0] }}!</p>
+            {% endif %}
+            <h1 class="hero-title">Descubre las mejores ofertas para ti</h1>
+            <p class="hero-sub">Basadas en tu actividad reciente en Greenway</p>
+        </div>
+    </div>
+
+    <div class="container">
+        {% if session['user_email'] %}
+        <div class="welcome-banner mb-5">
+            <h1>¡Hola, {{ session['user_email'].split('@')[0] }}!</h1>
+            <p class="lead">Panel de Arquitectura: Demuestra la separación de capas (MVVM).</p>
+        </div>
+        {% endif %}
+
+        <section class="offers-section text-center">
+            <h2>Módulos de la Arquitectura (Próxima Implementación)</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-5 mb-4">
+                    <div class="card shadow h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">1. Gestión de Recursos (CRUD)</h5>
+                            <p class="card-text">La arquitectura está preparada para el módulo de CRUD. Esta funcionalidad será implementada usando la nueva capa <b>ProductService</b>.</p>
+                            <a href="#" class="btn btn-sm btn-outline-secondary disabled">Ruta del CRUD (Pendiente)</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 mb-4">
+                    <div class="card shadow h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">2. Integración Firebase / Firestore</h5>
+                            <p class="card-text">El patrón <b>MVVM</b> garantiza que el <b>ViewModel</b> pueda migrar a Firebase o cualquier DB solo cambiando la capa <b>Service</b>.</p>
+                            <a href="#" class="btn btn-sm btn-outline-secondary disabled">Ver Configuración</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+<script>
+    // --- SCRIPT DEL SLIDER DEL HERO (NUEVO) ---
+    document.addEventListener('DOMContentLoaded', function() {
+        const images = [
+            'https://visitarmedellin.com/wp-content/uploads/2023/06/bubble-sky-glamping.jpg',
+            'https://wallpapercave.com/wp/wp13667471.jpg',
+            'https://storage.googleapis.com/jm-gcp-bethestory-p-12po-bucket/uploads/colombia-biodiversity.jpg',
+            'https://hotelescheveres.com/wp-content/uploads/2025/01/hoteles-en-san-andres-frente-al-mar-scaled.jpg',
+            'https://www.constructorapoporo.com/wp-content/uploads/2020/10/Invertir-en-el-eje-1536x864.jpg',
+            'https://content.r9cdn.net/rimg/dimg/7b/90/91d28f06-city-52322-1694f3c3799.jpg?width=1366&height=768&xhint=1416&yhint=1122&crop=true',
+        ];
+
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+        let imageIndex = 0;
+
+        function changeBackground() {
+            imageIndex = (imageIndex + 1) % images.length;
+            const nextSlide = (currentSlide + 1) % slides.length;
+
+            slides[nextSlide].style.backgroundImage = `url('${images[imageIndex]}')`;
+            slides[nextSlide].classList.add('active');
+            slides[currentSlide].classList.remove('active');
+            currentSlide = nextSlide;
+        }
+
+        // Iniciar el carrusel
+        slides[0].style.backgroundImage = `url('${images[0]}')`;
+        slides[0].classList.add('active');
+        setInterval(changeBackground, 6000); // Cambia cada 6 segundos
+    });
+
+    // --- SCRIPT PARA LA SMART NAVBAR (EXISTENTE, SIN CAMBIOS) ---
+    let prevScrollPos = window.pageYOffset;
+    const navbar = document.querySelector('.navbar-greenway');
+    document.body.style.paddingTop = navbar.offsetHeight + 'px'; 
+    window.onscroll = function() {
+        const currentScrollPos = window.pageYOffset;
+        if (prevScrollPos > currentScrollPos) {
+            navbar.classList.remove('navbar-hidden');
+        } else {
+            if (currentScrollPos > navbar.offsetHeight + 50) { 
+                navbar.classList.add('navbar-hidden');
+            }
+        }
+        prevScrollPos = currentScrollPos;
+    }
+</script>
+
+</body>
+</html>
